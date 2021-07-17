@@ -6,32 +6,40 @@ backend=biber,
 citestyle=authoryear
 ]{biblatex}
 \addbibresource{./bibliography/bibliography.bib}
+
 \usepackage{hyperref}
 \hypersetup{colorlinks=false}
+
+\usepackage[capitalise,nameinlink]{cleveref}
+\crefname{subsubsubsection}{subsubsubsection}{subsections}
+
 \usepackage{url}
 
 \begin{document}
 
 % Title
-\clearpage \include{./sections/title}
+\include{./sections/title}
 
 % Contents
-\clearpage \tableofcontents
+\tableofcontents
 
 % Introduction
-\clearpage \include{./sections/introduction}
+\include{./sections/introduction}
 
 % Accept Reject Sampling
-\clearpage \include{./sections/rejection_sampling}
+\include{./sections/rejection_sampling}
+
+% Markov Chains
+\include{./sections/markov_chains}
 
 % Metrolopis Hastings
-\clearpage \include{./sections/metropolis_hastings}
+\include{./sections/metropolis_hastings}
 
 % Hamiltonian Monte Carlo
-\clearpage \include{./sections/hamiltonian_monte_carlo}
+\include{./sections/hamiltonian_monte_carlo}
 
 % Bibliography
-\clearpage \printbibliography
+\printbibliography
 
 \label{Lastpage}
 \end{document}

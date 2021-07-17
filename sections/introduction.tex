@@ -1,17 +1,25 @@
 \section{Introduction}
 
 The aim of this document is to provide an extremely clear and, to the extent possible,
-simple introduction to Markov Chain Monte Carlo (MCMC), whilst being fully-technically and
+simple introduction to Markov Chain Monte Carlo (MCMC), whilst being fully 
 mathematically accurate.  The focus is on the use of MCMC for Bayesian inference.
 
-\subsection{Document Outline}
-The document begins with a brief recap of Bayes' Theorem in Section \ref{sec:bayes_theorem}.
-Section \ref{sec:rejection_sampling} covers rejection sampling, which forms the basis of more advanced MCMC methods.
+The document assumes the reader has a basic understanding of probability and frequentist statistics, including concepts such as sampling, independence, correlation and various probability distributions.
 
+\subsection{Document Outline}
+The ultimate aim of this document is to provide a description of Hamiltonian Monte Carlo.  To get there, we will build up from the foundations of Bayesian inference, beginning with with a brief recap of Bayes' Theorem in \cref{sec:bayes_theorem}.
+\cref{sec:rejection_sampling} covers rejection sampling, which forms the basis of more advanced MCMC methods.
+Then, in \cref{sec:markov_chains}, we provide a brief review of Markov Chains in the context of MCMC.  Markov chains are used to make sampling more efficient but come at the expense of autocorrelation between samples.
+\cref{sec:metropolis_hastings} extends the rejection sampling method with Markov chains to describe the famous Metrolopis Hastings algorithm.
+In \cref{sec:hamiltonian_monte_carlo} we reach our primary objective of a description of Hamiltonian Monte Carlo (HMC).
 
 \section{Bayes' Theorem} \label{sec:bayes_theorem}
 
-Bayes' Theorem, named after the Reverend Thomas Bayes, describes the conditional probability of an event incorporating prior knowledge of that event.
+Bayes' Theorem, named after the Reverend Thomas Bayes, describes the conditional probability of an event incorporating prior knowledge of that event.  The theorem is defined in \cref{eq:bayes_theorem}, below:
+\begin{align} \label{eq:bayes_theorem}
+    P(A|B) = \frac{P(A\cap{B})}{P(B)}, P(B)\neq 0
+\end{align}
+In plain English, \cref{eq:bayes_theorem} says: "the probability of A given that B has happened is equal to the probability of A and B happening, divided by the probability of B happening."
 
 \subsection{What is Probability?}
 Firstly, we note that in the frequentist framework, probabilities describe 
@@ -27,7 +35,7 @@ Bayes' Theorem follows from conditional probability:
 \end{align}
 Which says in plain English: "the probability of A given that B has happened is equal to the probability of A and B happening, divided by the probability of B happening."
 
-Clearly, the reverse is therefore also true:
+Clearly, the reverse is theCrefore also true:
 \begin{align}
     P(B|A) = \frac{P(B\cap{A})}{P(A)}, P(A)\neq 0
 \end{align}
@@ -37,7 +45,7 @@ We also know that the probability of A and B happening is the same as the probab
     P(B\cap{A}) = P(A\cap{B})
 \end{align}
 
-Therefore, by simple rearrangement of the conditional probability equation, we have:
+TheCrefore, by simple rearrangement of the conditional probability equation, we have:
 \begin{align}
     P(A\cap{B}) = P(A|B)\cdot P(B) = P(B|A) \cdot P(A)
 \end{align}
@@ -55,15 +63,15 @@ Which is Bayes' Theorem.  For Bayesian inference, this is often written in the f
 \begin{align}
 P(\theta|X) = \frac{P(X|\theta)P(\theta)}{P(X)} \hspace{1cm} (1)
 \end{align}
-Where $\theta$ refers to the parameters in our model (often just referred to as "the model") 
-and $X$ refers to our data.
+Where $\theta$ Crefers to the parameters in our model (often just Creferred to as "the model") 
+and $X$ Crefers to our data.
 
-Each term of the equation has a name.  Therefore, in Bayesian lingo, we have:
+Each term of the equation has a name.  TheCrefore, in Bayesian lingo, we have:
 \begin{align}
     \text{Posterior} = \frac{Likelihood \times Prior}{\text{Marginal Likelihood}}
 \end{align}
 
-Some people refer to the marginal likelihood as 'Evidence', giving:
+Some people Crefer to the marginal likelihood as 'Evidence', giving:
 \begin{align}
     \text{Posterior} = \frac{Likelihood \times Prior}{Evidence}
 \end{align}
@@ -83,15 +91,6 @@ Conceptually, we can think of Bayes' Theorem working as follows:
     \item We use Bayes' Theorem to use the information from our sample to update our beliefs in order to give a new result, known as the posterior.  In our case, we'd find that on one in our sample had heights below 0.5cm or above 2.5m, less than the range of our uniform prior.  So we'd update our belief in the plausible range of heights and our posterior would have a reduced range compared to our prior belief.  We'd no longer believe it was possible to have people of 0m or 3m.
 \end{enumerate}
 
-\subsection{In Practice}
-We will be working with Bayes' Theorem (Eq 1) using PyMC.  The reason we need a package such as PyMC is that there are two major challenges with applying Bayes' Theorem to all but the most simple models (which are so simple they are rarely of any practical use):
-\begin{enumerate}
-    \item Bearing in mind that $\theta$ in Eq 1 usually refers to a vector of parameters, the denominator term is usually analytically and computationally intractable.  To actually compute a result from Bayes Theorem, we need to compute the marginal likelihood.  As a probability, that means summing up the values if it is a discrete distribution, or integrating the density function if it is continuous.  For discrete distributions we hit the curse of dimensionality – the number of computations we'd have to perform increases expoentially with the number of parameters.  For continuous distributions, we end up with a multidimensional integral to perform which, beyond two or three dimensions will not have an analytical solution.
-    \item The numerator is often 'pathological', meaning that it doesn't behave well mathematically and so can be harder to work out in many cases.
-\end{enumerate}
-
-PyMC is one of many packages (Stan is a very popular, well established alternative) for working with Bayes' Theorem.  Most of them use a numerical approach called \textit{Markov Chain Monte Carlo} in order to overcome these two challenges.
-
 \subsection{Markov Chain Monte Carlo}
 Markov Chains are simply sequences of events where the next step depends only on the current position and some probability.  They are used to model dynamic processes.  The boardgame Monopoloy is an example of a a Markov Chain: where you land is a function only of your current square and the outcome of rolling a die.  You can build a probability distribution from a Markov chain – consider moving around a Monopoly board, building a histogram of the places that you land.  One property  that a Markov chain can have that is important for Bayesian inference is \textit{stationarity}.  This is where the distribution associated with the chain has a fixed shape.  Imagine our Monopoly board example again.  In the early rolls of the dice, the distribtion is non-stationary – each new sample changes its shape radically.  As time goes on, we can imagine two outcomes:
 \begin{enumerate}
@@ -101,7 +100,7 @@ Markov Chains are simply sequences of events where the next step depends only on
 
 For MCMC, it is important that our Markov chain is stationary, otherwise the sampling process will not converge (i.e. we could go to the same point in the probability distribution twice and get different answers)!
 
-\textit{Monte Carlo} refers to the use of random sampling in order to evaluate the outcome of a random event.  It is an old and very widely used technique that has applications far beyond Bayesian inference and probabilistic programming (which is another name for what we're going to be doing).
+\textit{Monte Carlo} Crefers to the use of random sampling in order to evaluate the outcome of a random event.  It is an old and very widely used technique that has applications far beyond Bayesian inference and probabilistic programming (which is another name for what we're going to be doing).
 
 Specifically, what PyMC3 is doing for us is Monte Carlo integration.
 
@@ -120,13 +119,13 @@ In practice, when working with Bayes' Theorem for probabilistic computing (e.g. 
     \underbrace{P(\theta|X)}_{Posterior} = \frac{\overbrace{P(X|\theta)}^{Likelihood} \cdot \overbrace{P(\theta)}^{Prior}}{\underbrace{P(X)}_{Evidence}}
 \end{align}
 
-As noted above, conceptually, we begin with our prior belief (modelled as the prior) and we update our belief with the data (likelihood).  If we have a strong prior belief, we need more data to move away from that belief.  That may be more samples or samples that have very different values, or both.  Conversely, if we have a weak prior, the data can more easily 'overcome' it, to update our belief and, therefore the posterior.  This is why it is generally preferred to specify so-called weak priors – to let the data do the talking, as it were.
+As noted above, conceptually, we begin with our prior belief (modelled as the prior) and we update our belief with the data (likelihood).  If we have a strong prior belief, we need more data to move away from that belief.  That may be more samples or samples that have very different values, or both.  Conversely, if we have a weak prior, the data can more easily 'overcome' it, to update our belief and, theCrefore the posterior.  This is why it is generally pCreferred to specify so-called weak priors – to let the data do the talking, as it were.
 
 In practice, the best thing to do is usually to specify a prior that constrains the problem to physically valid results but adds as little extra information beyond that as possible.  E.g. for a probability we would only allow values between 0 and 1 but we would assume all values within that range are equally likely.  This is known as specifying \textit{objective priors}.
 
 That said, the specification of priors is a huge, and frequently contentious topic in Bayesian modelling, so you'll see many different opinions on the matter!
 
-\section{Useful Resources for Further Information}
+\subsection{Useful Resources for Further Information}
 \begin{enumerate}
     \item \href{Bayes' Theorem video by 3Blue1Brown}{https://www.youtube.com/watch?v=HZGCoVF3YvM}
     \item Andrew Gelman is kind of the godfather of modern Bayesian statistics.  He's written many papers. This particualr one is very accessible (it started as a blog post) and provides a lot of (non-technical) context: \\
