@@ -5,6 +5,8 @@ HMC is just an enhancement of this basic idea.  We will therefore look at reject
 sampling before going on to look at the more sophisticated processes used in packages 
 such as Stan and PyMC3.
 
+Rejection sampling itself is not a Markov chain-based method – it is a monte carlo method that produces an i.i.d sample of the target distribtion.  However, it is typically quite inefficient and so other techniques, including the incorporation of Markov chains, are used to improve sampling efficiency.  However, 
+
 \subsection{Introduction}
 We've seen that we are often in a situation where we wish to sample from a distribution which 
 is given by a function of the form $f(x) = \frac{p(x)}{C_N}$, where $C_N$ is a normalising 
