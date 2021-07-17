@@ -1,0 +1,37 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath}
+\usepackage[
+backend=biber,
+citestyle=authoryear
+]{biblatex}
+\addbibresource{./bibliography/bibliography.bib}
+\usepackage{hyperref}
+\hypersetup{colorlinks=false}
+\usepackage{url}
+
+\begin{document}
+
+% Title
+\clearpage \include{./sections/title}
+
+% Contents
+\clearpage \tableofcontents
+
+% Introduction
+\clearpage \include{./sections/introduction}
+
+% Accept Reject Sampling
+\clearpage \include{./sections/rejection_sampling}
+
+% Metrolopis Hastings
+\clearpage \include{./sections/metropolis_hastings}
+
+% Hamiltonian Monte Carlo
+\clearpage \include{./sections/hamiltonian_monte_carlo}
+
+% Bibliography
+\clearpage \printbibliography
+
+\label{Lastpage}
+\end{document}

@@ -1,0 +1,143 @@
+\section{Introduction}
+
+The aim of this document is to provide an extremely clear and, to the extent possible,
+simple introduction to Markov Chain Monte Carlo (MCMC), whilst being fully-technically and
+mathematically accurate.  The focus is on the use of MCMC for Bayesian inference.
+
+\subsection{Document Outline}
+The document begins with a brief recap of Bayes' Theorem in Section \ref{sec:bayes_theorem}.
+Section \ref{sec:rejection_sampling} covers rejection sampling, which forms the basis of more advanced MCMC methods.
+
+
+\section{Bayes' Theorem} \label{sec:bayes_theorem}
+
+Bayes' Theorem, named after the Reverend Thomas Bayes, describes the conditional probability of an event incorporating prior knowledge of that event.
+
+\subsection{What is Probability?}
+Firstly, we note that in the frequentist framework, probabilities describe 
+\textit{the frequency of an event that has occurred many times}.  In the Bayesian framework, 
+probabilities describe \textit{the strength of belief}.  The latter is typically how people 
+actually think about probability and so has a more natural interpretation for most people.
+
+\subsection{Derivation of Bayes' Theorem}
+Bayes' Theorem follows from conditional probability:
+
+\begin{align}
+    P(A|B) = \frac{P(A\cap{B})}{P(B)}, P(B)\neq 0
+\end{align}
+Which says in plain English: "the probability of A given that B has happened is equal to the probability of A and B happening, divided by the probability of B happening."
+
+Clearly, the reverse is therefore also true:
+\begin{align}
+    P(B|A) = \frac{P(B\cap{A})}{P(A)}, P(A)\neq 0
+\end{align}
+
+We also know that the probability of A and B happening is the same as the probability of B and A happening:
+\begin{align}
+    P(B\cap{A}) = P(A\cap{B})
+\end{align}
+
+Therefore, by simple rearrangement of the conditional probability equation, we have:
+\begin{align}
+    P(A\cap{B}) = P(A|B)\cdot P(B) = P(B|A) \cdot P(A)
+\end{align}
+
+Dropping the leftmost term:
+\begin{align}
+    P(A|B) \cdot P(B) = P(B|A) \cdot P(A)
+\end{align}
+
+Divide through by $P(B)$:
+\begin{align}
+P(A|B) = \frac{P(B|A) \cdot P(A)}{P(B)}
+\end{align}
+Which is Bayes' Theorem.  For Bayesian inference, this is often written in the form:
+\begin{align}
+P(\theta|X) = \frac{P(X|\theta)P(\theta)}{P(X)} \hspace{1cm} (1)
+\end{align}
+Where $\theta$ refers to the parameters in our model (often just referred to as "the model") 
+and $X$ refers to our data.
+
+Each term of the equation has a name.  Therefore, in Bayesian lingo, we have:
+\begin{align}
+    \text{Posterior} = \frac{Likelihood \times Prior}{\text{Marginal Likelihood}}
+\end{align}
+
+Some people refer to the marginal likelihood as 'Evidence', giving:
+\begin{align}
+    \text{Posterior} = \frac{Likelihood \times Prior}{Evidence}
+\end{align}
+
+Or, in more verbose words: the probability of the model given the data, equals the 
+probability of the data given the model*, multiplied by the marginal probability of the 
+model, divided by the marginal probability of the data.
+
+*Technically this is, as the name suggests, a likelihood rather than a probability and so 
+it doesn't necessarily integrate to 1.
+
+Conceptually, we can think of Bayes' Theorem working as follows:
+\begin{enumerate}
+    \item We have a situation about which we are uncertain but about which we have some idea.  E.g., if we were trying to infer the average height in metres, $\bar{h}$, of all adult people on the planet, we know that it must physically be $3 \leq \bar{h} \leq 0$.
+    \item We specify this preheld \textit{belief} as the \textit{prior}, in the form of a probability distribution.  E.g. $h \sim U(0, 3)$ (a uniform distribution taking values between 0 and 3).
+    \item We then \textit{update} this belief by looking at some data.  In this example we'd take a random sample of people and measure their heights.
+    \item We use Bayes' Theorem to use the information from our sample to update our beliefs in order to give a new result, known as the posterior.  In our case, we'd find that on one in our sample had heights below 0.5cm or above 2.5m, less than the range of our uniform prior.  So we'd update our belief in the plausible range of heights and our posterior would have a reduced range compared to our prior belief.  We'd no longer believe it was possible to have people of 0m or 3m.
+\end{enumerate}
+
+\subsection{In Practice}
+We will be working with Bayes' Theorem (Eq 1) using PyMC.  The reason we need a package such as PyMC is that there are two major challenges with applying Bayes' Theorem to all but the most simple models (which are so simple they are rarely of any practical use):
+\begin{enumerate}
+    \item Bearing in mind that $\theta$ in Eq 1 usually refers to a vector of parameters, the denominator term is usually analytically and computationally intractable.  To actually compute a result from Bayes Theorem, we need to compute the marginal likelihood.  As a probability, that means summing up the values if it is a discrete distribution, or integrating the density function if it is continuous.  For discrete distributions we hit the curse of dimensionality – the number of computations we'd have to perform increases expoentially with the number of parameters.  For continuous distributions, we end up with a multidimensional integral to perform which, beyond two or three dimensions will not have an analytical solution.
+    \item The numerator is often 'pathological', meaning that it doesn't behave well mathematically and so can be harder to work out in many cases.
+\end{enumerate}
+
+PyMC is one of many packages (Stan is a very popular, well established alternative) for working with Bayes' Theorem.  Most of them use a numerical approach called \textit{Markov Chain Monte Carlo} in order to overcome these two challenges.
+
+\subsection{Markov Chain Monte Carlo}
+Markov Chains are simply sequences of events where the next step depends only on the current position and some probability.  They are used to model dynamic processes.  The boardgame Monopoloy is an example of a a Markov Chain: where you land is a function only of your current square and the outcome of rolling a die.  You can build a probability distribution from a Markov chain – consider moving around a Monopoly board, building a histogram of the places that you land.  One property  that a Markov chain can have that is important for Bayesian inference is \textit{stationarity}.  This is where the distribution associated with the chain has a fixed shape.  Imagine our Monopoly board example again.  In the early rolls of the dice, the distribtion is non-stationary – each new sample changes its shape radically.  As time goes on, we can imagine two outcomes:
+\begin{enumerate}
+    \item The distribution gradually settles down into a particular shape (simiar to the sampling distribution approaching normality with the CLT).  This is convergence to a stationary distribution.
+    \item The distribution never settles down into a particular shape, instead changing forever as new samples are added.  This is a non-stationary distribution.  (Remember we are not sampling from a population here with a fixed distribution, our sample value depends both on a probability distribution and on our current state.)
+\end{enumerate}
+
+For MCMC, it is important that our Markov chain is stationary, otherwise the sampling process will not converge (i.e. we could go to the same point in the probability distribution twice and get different answers)!
+
+\textit{Monte Carlo} refers to the use of random sampling in order to evaluate the outcome of a random event.  It is an old and very widely used technique that has applications far beyond Bayesian inference and probabilistic programming (which is another name for what we're going to be doing).
+
+Specifically, what PyMC3 is doing for us is Monte Carlo integration.
+
+Effectively, we sample from the posterior many times (usually in the order of $10^3$ to $10^8$ for useful, moderately complex models) and in doing so, we are able to 'recreate' it, despite being unable to derive a formula for it!  The Markov chain part comes in because the posterior distribution is a very high dimensional space and just randomly sampling from within its volume would be highly inefficient – we'd rarely happen to get samples in the regions we're interested in (effectively where the likelihood and prior 'overlap', giving higher probabilities).  We pretty much always want the peak(s) of the distribution, in order to get a single statistic at the end.  But we also want to understand the whole distribution so we can model uncertainty explicity – one of the main advantages of Bayesian methods – so we want to get into the tails too.
+
+Because we're sampling from a probability distribution, each sample is a probability.  So we can compare our current probability (location) with some random number to decide whether we stay in the current location whether we move to the location of the sample we've just drawn.  This gives us a method by which we tend to move towards higher probability areas, but, because of the stochastic nature of the process, we can actually move to lower probability regions in the posterior too.  By configuring the parameters of the sampler, PyMC3 tries to ensure we move around the distribution to get good coverage.
+
+As an aside, it doesn't always work out this way – we can get stuck in regions or the sample can fail to converge. Learning how to specify models that accurately represent the system being modelled, incorporate sensible/appropriate priors and can be sampled from efficiently is the ultimate task of a probabilistic programmer.  Even if we do have a stationary distribution (which is often the case), we always need to do some 'tuning' samples, where we're waiting for the sample to converge to the stationary Markov chain.  Once we've converged (we don't necessarily know if we have or not, so setting the number of tuning samples can involve trial and error), we can retain the subsequent samples and be confident we're sampling the 'real' posterior.
+
+We'll go into MCMC more later when we look at a couple of the sampling methods PyMC uses.
+
+\subsection{Working with Bayes' Theorem for Probabilistic Programming}
+In practice, when working with Bayes' Theorem for probabilistic computing (e.g. with PyMC3), because of the way MCMC is applied, we only need to specify the parts in the nominator of Eq 1, the \textit{likelihood} and the \textit{prior}.
+
+\begin{align}
+    \underbrace{P(\theta|X)}_{Posterior} = \frac{\overbrace{P(X|\theta)}^{Likelihood} \cdot \overbrace{P(\theta)}^{Prior}}{\underbrace{P(X)}_{Evidence}}
+\end{align}
+
+As noted above, conceptually, we begin with our prior belief (modelled as the prior) and we update our belief with the data (likelihood).  If we have a strong prior belief, we need more data to move away from that belief.  That may be more samples or samples that have very different values, or both.  Conversely, if we have a weak prior, the data can more easily 'overcome' it, to update our belief and, therefore the posterior.  This is why it is generally preferred to specify so-called weak priors – to let the data do the talking, as it were.
+
+In practice, the best thing to do is usually to specify a prior that constrains the problem to physically valid results but adds as little extra information beyond that as possible.  E.g. for a probability we would only allow values between 0 and 1 but we would assume all values within that range are equally likely.  This is known as specifying \textit{objective priors}.
+
+That said, the specification of priors is a huge, and frequently contentious topic in Bayesian modelling, so you'll see many different opinions on the matter!
+
+\section{Useful Resources for Further Information}
+\begin{enumerate}
+    \item \href{Bayes' Theorem video by 3Blue1Brown}{https://www.youtube.com/watch?v=HZGCoVF3YvM}
+    \item Andrew Gelman is kind of the godfather of modern Bayesian statistics.  He's written many papers. This particualr one is very accessible (it started as a blog post) and provides a lot of (non-technical) context: \\
+    \href{Objections to Bayesian Statistics}{http://www.stat.columbia.edu/~gelman/research/published/badbayesmain.pdf}.  I include this particular article to highlight some criticisms of Bayesian statistics, many of which are hard to defend.
+    \item \href{The blog of one of the core PyMC3 developers}{https://twiecki.io/}
+    \item Ben Lambert teachs Bayesian stats and has a book on the subject – he's also a contributor to the Stan package.  \\
+    \href{This video playlist}{https://www.youtube.com/playlist?list=PLwJRxp3blEvZ8AKMXOy0fc0cqT61GsKCG} of his skips around a bit as it is meant to accompany the book but it covers a lot of foundational stuff in a really clear, well explained way.
+    \item \href{PyMCDevelopers YouTube channel}{https://www.youtube.com/c/PyMCDevelopers/videos}
+    \item \href{Bayesian Methods for Hackers}{https://github.com/CamDavidsonPilon/Probabilistic-Programming-and-Bayesian-Methods-for-Hackers}.
+    \item Any talk or post by Chris Fonnesbeck, the BDFL of PyMC3.
+    \item Statistical Rethinking – Richard McElreath.
+\end{enumerate}
+
+\cite{bda}

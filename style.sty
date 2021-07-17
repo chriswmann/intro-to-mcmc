@@ -1,0 +1,93 @@
+\ProvidesPackage{mystyle}
+
+%-------------------------------------------------------------------------------------
+% usepackages
+%-------------------------------------------------------------------------------------
+\usepackage{color}
+\usepackage{array}
+\usepackage{supertabular}
+\usepackage{hhline}
+\usepackage[T1]{fontenc} % Use 8-bit encoding that has 256 glyphs
+\usepackage{subfiles}
+\usepackage[english]{babel} % English language/hyphenation
+\usepackage{amsmath}
+%\usepackage{amsfonts}
+\usepackage{amsthm}
+\usepackage{textcomp}
+\usepackage{mathrsfs}
+\usepackage{amssymb}
+%\usepackage{sansmath} % Math packages
+\usepackage{supertabular}
+\usepackage{sectsty} % Allows customizing section commands
+\usepackage{siunitx}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{lastpage}
+\usepackage{graphicx,titletoc}
+\usepackage{placeins}
+\usepackage[helvet]{sfmath} 
+\usepackage{tocloft}
+%\usepackage{biblatex}
+
+
+%-------------------------------------------------------------------------------------
+% formatting
+%-------------------------------------------------------------------------------------
+
+\setlength{\skip\footins}{0.119cm}
+\newfloat{bullets}{htp}{lop}
+% \usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\allsectionsfont{\normalfont\scshape} % Make all sections use the default font and small caps
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=black, filecolor=black, urlcolor=blue, pdftitle={Modelling and Analysis of the VR-1 Reactor}, pdfauthor={Chris Mann}, pdfsubject={NAC Final Project}, pdfkeywords=}
+\setlength{\headheight}{25.3pt} % Customize the height of the header
+\numberwithin{equation}{section} % Number equations within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+\numberwithin{figure}{section} % Number figures within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+\numberwithin{table}{section} % Number tables within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+\newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+\newcolumntype{C}[1]{>{\centering\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+\renewcommand{\cfttoctitlefont}{\Large\scshape}
+\renewcommand{\cftlottitlefont}{\Large\scshape}
+\renewcommand{\cftloftitlefont}{\Large\scshape}
+%\renewcommand{\cftchapfont}{\scshape}
+\renewcommand{\cftsecfont}{\large\scshape}
+\renewcommand{\cftfigfont}{\large\scshape}
+\renewcommand{\cfttabfont}{\large\scshape}
+\renewcommand{\cftsubsecfont}{\scshape}
+\renewcommand{\cftsubsubsecfont}{\scshape}
+\renewcommand{\cftsecpagefont}{\normalfont}
+%-------------------------------------------------------------------------------------
+% define macros and commands
+%-------------------------------------------------------------------------------------
+\setlength\tabcolsep{1mm}
+\renewcommand\arraystretch{1.3}
+\renewcommand\footnoterule{\vspace*{-0.018cm}\setlength\leftskip{0pt}\setlength\rightskip{0pt plus 1fil}\noindent\textcolor{black}{\rule{0.25\columnwidth}{0.018cm}}\vspace*{0.101cm}}
+\newcommand{\horrule}[1]{\rule{\linewidth}{#1}} % Create horizontal rule command with 1 argument of height
+\newcommand{\curlyL}{\mathscr{L}}
+\providecommand{\e}[1]{\ensuremath{\times 10^{#1}}}
+\newcommand{\tsub}[1]{\textsubscript{#1}}
+\newcommand{\tsup}[1]{\textsuperscript{#1}}
+
+\makeatletter
+\g@addto@macro\@floatboxreset\centering
+\makeatother
+
+\makeatletter% Set distance from top of page to first float
+\setlength{\@fptop}{5pt}
+\makeatother
+
+\makeatletter
+\newcommand\arraybslash{\let\\\@arraycr}
+\makeatother
+
+\makeatletter
+\renewcommand\@biblabel[1]{}
+\makeatother
+%-------------------------------------------------------------------------------------
+% bibliography
+%-------------------------------------------------------------------------------------
+\bibliographystyle{mybib}
+
+
+
