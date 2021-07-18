@@ -16,23 +16,17 @@ clear.
 
 \subsection{Rejection Sampling Setup and Process}
 To start with, we will simply describe the setup and process used in rejection sampling.  
-Remember, our goal is to sample from $f(x)$, knowing only $p(x)$.  To do this we follow 
-these steps:
+Remember, our goal is to sample from $f(x)$, knowing only $p(x)$.  Here we will deal with the one dimensional case but the logic is generalisable to high dimensions where $C_N$ becomes intractable.  To do this we follow these steps:
 
 \begin{enumerate}
-    \item Define a \textit{proposal distribution}, $g(x)$.  The more similar $g(x)$ is 
-    to $p(x)$, the better.  I.e. $g(x)$ should have high density in the same regions as $p(x)$.
-    \item Scale $g(x)$ by a factor, $c$, such that it is larger than $p(X)$ for all 
-    values of $x$.
+    \item Define a \textit{proposal distribution}, $g(x)$.  The more similar $g(x)$ is to $p(x)$, the better.  In particular, $g(x)$ should have high density in the same regions as $p(x)$.
+    \item Scale $g(x)$ by a factor, $c$, such that it is larger than $p(X)$ for all values of $x$.
     \item Sample from $g(x)$.
     \item Keep the sample with probability $\frac{p(x)}{c\cdot g(x)}$.
-    \item Repeat from 3 until sufficient samples have been accepted.  The accepted samples 
-    are from $f(x)$.
+    \item Repeat from 3 until sufficient samples have been accepted.  The accepted samples are from $f(x)$.
 \end{enumerate}
 
-This seems like magic!  However, it has a mathematical basis.
-
-Consider:
+This seems like magic!  However, it has a mathematical basis.  Consider:
 \begin{align}
     P(s|A) = \frac{P(A|s)P(s)}{P(A)} \label{eq:prob_sample_given_accept}
 \end{align}
@@ -58,19 +52,19 @@ Also, note that the proposal distribution, $g(x)$, cancels out in the integral, 
     P(A) = \frac{1}{c} \int_{-\inf}^{\inf} p(x)dx \label{eq:prob_acceptance}
 \end{align}
 
-Note that we have seen this integral before in Equation \ref{eq:normalisation_const}: it is the formula for our 
-normalisation constant.  So, we can rewrite Equation \ref{eq:prob_acceptance} as follows:
+Note that we have seen this integral before in \cref{eq:normalisation_const}: it is the formula for our normalisation constant.  So, we can rewrite \cref{eq:prob_acceptance} as follows:
 
 \begin{align}
-    P(A) = \frac{C_N}{c}
+    P(A) = \frac{C_N}{c} \label{eq:marginal_prob_acceptance}
 \end{align}
 
-I.e., the probability of accepting a sample is equal to the normalisation constant 
-multiplied by our scaling factor.
+I.e., the probability of accepting a sample is equal to the normalisation constant divided by our scaling factor.
 
-Substituting back into Equation \ref{eq:prob_sample_given_accept}, we see that:
+Substituting \cref{eq:marginal_prob_acceptance} back into \cref{eq:prob_sample_given_accept}, we see that:
 \begin{align}
     P(s|A) &= \frac{p(x)/c}{C_N/c} \\
           &= \frac{p(x)}{C_N} \\
           &= f(x)
 \end{align}
+
+Thus, we are drawing samples from $f(x)$.
