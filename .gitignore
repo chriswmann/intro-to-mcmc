@@ -296,3 +296,6 @@ TSWLatexianTemp*
 # python
 **/.venv
 **/.ipynb_checkpoints
+
+# VS Codium
+.vscode
