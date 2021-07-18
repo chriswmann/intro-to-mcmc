@@ -292,3 +292,7 @@ TSWLatexianTemp*
 
 # macOS
 .DS_Store
+
+# python
+**/.venv
+**/.ipynb_checkpoints
