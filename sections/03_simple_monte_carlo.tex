@@ -25,7 +25,7 @@ Therefore, by estimating $A_{quadrant}$, we can estimate $\pi$.  More formerly, 
 
 \cref{fig:sampling_pi} illustrates this process — points in blue are within the unit circle, points in orange are outside.
 
-\begin{figure}[ht]
+\begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{pi_with_simple_mc.png}
     \caption{Sampling to Compute $\pi$}
@@ -36,3 +36,6 @@ By taking the mean of the proportion of blue to orange points, we obtain an esti
 
 \subsection{Pros and Cons of Simple Monte Carlo Sampling}
 
+The main advantage of simple Monte Carlo is that it allows us to sample from any empirical distribution we are able to define.  It also provides us with i.i.d samples from the distribution.  Furthermore, expectations can always be refined by taking more samples.
+
+The main disadvantage of simple Monte Carlo is that if a distribution is analytically or numerically intractable we cannot sample from it at all.  In \cref{sec:rejection_sampling} we will look at rejection sampling, which is a method designed to overcome this limitation. 
