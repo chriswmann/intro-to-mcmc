@@ -1,0 +1,1 @@
+{"rule":"UPPERCASE_SENTENCE_START","sentence":"^\\Qand dividing through by \\E(?:Dummy|Ina|Jimmy-)[0-9]+\\Q we have: \\E(?:Dummy|Ina|Jimmy-)[0-9]+\\Q Which is Bayes' Theorem.\\E$"}

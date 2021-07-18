@@ -1,6 +1,6 @@
 \section{Simple Monte Carlo} \label{sec:simple_mc}
 
-Imagine we wish to find the expectation of some probability distribtion, $P(x)$, given by the function $f(x)$.  To determine this for a continuous probability distribtion, we would compute the integral shown in \cref{eq:integrate_expectation}.  Via the law of large numbers, we can approximate the expectation via a random sample of the form shown in \cref{eq:sample_expectation}.
+Imagine we wish to find the expectation of some probability distribution, $P(x)$, given by the function $f(x)$.  To determine this for a continuous probability distribution, we would compute the integral shown in \cref{eq:integrate_expectation}.  Via the law of large numbers, we can approximate the expectation via a random sample of the form shown in \cref{eq:sample_expectation}.
 \begin{align}
     E[P(x)] &= \int f(x) P(x) dx \label{eq:integrate_expectation} \\
             &\approx \frac{1}{S} \sum_{s=1}^{S} f(x^{(s)}), \, x^{(s)} \sim P(x) \label{eq:sample_expectation}
@@ -23,7 +23,7 @@ Therefore, by estimating $A_{quadrant}$, we can estimate $\pi$.  More formerly, 
     \pi &= \iint \mathcal{I} \big( (x^2 + y^2) < 1 \big) P(x, y)\, dx\, dy
 \end{align}
 
-\cref{fig:sampling_pi} illustrates this process – points in blue are within the unit circle, points in orange are outside.
+\cref{fig:sampling_pi} illustrates this process — points in blue are within the unit circle, points in orange are outside.
 
 \begin{figure}[ht]
     \centering
