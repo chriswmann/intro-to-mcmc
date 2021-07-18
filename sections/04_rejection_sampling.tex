@@ -1,27 +1,18 @@
 \section{Rejection Sampling} \label{sec:rejection_sampling}
 
-Rejection sampling forms the basis of the most popular MCMC processes.  While powerul, 
-HMC is just an enhancement of this basic idea.  We will therefore look at rejection 
-sampling before going on to look at the more sophisticated processes used in packages 
-such as Stan and PyMC3.
-
-Rejection sampling itself is not a Markov chain-based method – it is a monte carlo method that produces an i.i.d sample of the target distribtion.  However, it is typically quite inefficient and so other techniques, including the incorporation of Markov chains, are used to improve sampling efficiency.  However, 
-
 \subsection{Introduction}
-We've seen that we are often in a situation where we wish to sample from a distribution which 
-is given by a function of the form $f(x) = \frac{p(x)}{C_N}$, where $C_N$ is a normalising 
-constant and is analytically and numerically intractable due to high dimensionality:
+
+We have seen that simple Monte Carlo sampling, is constrained to situations where the distribution we wish to sample from is numerically tractable.  Consequently, simple Monte Carlo is not suitable where the distribution of interest is intractable, as is the case for most Bayesian inference problems.  Rejection sampling (sometimes known as accept/reject sampling), offers a solution to this problem.
+
+Consider we wish to sample from a distribution given by a function of the form $f(x) = \frac{p(x)}{C_N}$, where $C_N$ is a normalising constant and is analytically and numerically intractable due to high dimensionality:
 \begin{align}
     C_N = \int_{-\inf}^{\inf}p(x)dx \label{eq:normalisation_const}
 \end{align}
 
-Rejection sampling is a clever 
-way in which we can sample from $f(x)$ by using a special process to sample from another 
-distribution of our choosing.  Although we are not drawing samples directly from $f(x)$, 
-the setup and process we use means the samples we draw do actually come from $f(x)$.
+Rejection sampling allows us to sample from $f(x)$ by using a special process where we actually sample from another distribution of our choosing.  Although we are not drawing samples directly from $f(x)$, the setup and process we use means the samples we draw  actually come from $f(x)$.
 
-This is a very unintuitive idea but hopefully by the end of this subsection, it will become 
-clear and intuitive.
+This is a very unintuitive idea but hopefully by the end of this section all will become 
+clear.
 
 \subsection{Rejection Sampling Setup and Process}
 To start with, we will simply describe the setup and process used in rejection sampling.  
@@ -29,11 +20,11 @@ Remember, our goal is to sample from $f(x)$, knowing only $p(x)$.  To do this we
 these steps:
 
 \begin{enumerate}
-    \item Define a \textit{proposal distriubtion}, $g(x)$.  The more similar $g(x)$ is 
-    to $p(x)$, the better.
-    \item Scale $g(X)$ by a factor, $c$, such that it is larger than $p(X)$ for all 
+    \item Define a \textit{proposal distribution}, $g(x)$.  The more similar $g(x)$ is 
+    to $p(x)$, the better.  I.e. $g(x)$ should have high density in the same regions as $p(x)$.
+    \item Scale $g(x)$ by a factor, $c$, such that it is larger than $p(X)$ for all 
     values of $x$.
-    \item Sample from $g(X)$.
+    \item Sample from $g(x)$.
     \item Keep the sample with probability $\frac{p(x)}{c\cdot g(x)}$.
     \item Repeat from 3 until sufficient samples have been accepted.  The accepted samples 
     are from $f(x)$.
