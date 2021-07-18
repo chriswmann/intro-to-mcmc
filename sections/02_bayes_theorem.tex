@@ -1,0 +1,77 @@
+\section{Bayes' Theorem} \label{sec:bayes_theorem}
+
+Bayes' Theorem, named after the Reverend Thomas Bayes, describes the conditional probability of an event incorporating prior knowledge of that event.  The theorem is defined in \cref{eq:bayes_theorem}, below:
+\begin{align} \label{eq:bayes_theorem}
+    P(A|B) = \frac{P(A\cap{B})}{P(B)}, P(B)\neq 0
+\end{align}
+In plain English, \cref{eq:bayes_theorem} says: "the probability of A given that B has happened is equal to the probability of A and B happening, divided by the probability of B happening."
+
+\subsection{What is Probability?}
+Firstly, we note that in the frequentist framework, probabilities describe 
+\textit{the frequency of an event that has occurred many times}.  In the Bayesian framework, 
+probabilities describe \textit{the strength of belief}.  The latter is typically how people 
+actually think about probability and so has a more natural interpretation for most people.
+
+\subsection{Derivation of Bayes' Theorem}
+Bayes' Theorem follows from conditional probability:
+
+\begin{align}
+    P(A|B) = \frac{P(A\cap{B})}{P(B)}, P(B)\neq 0
+\end{align}
+Which says in plain English: "the probability of A given that B has happened is equal to the probability of A and B happening, divided by the probability of B happening."
+
+Clearly, the reverse is Therefore also true:
+\begin{align}
+    P(B|A) = \frac{P(B\cap{A})}{P(A)}, P(A)\neq 0
+\end{align}
+
+We also know that the probability of A and B happening is the same as the probability of B and A happening:
+\begin{align}
+    P(B\cap{A}) = P(A\cap{B})
+\end{align}
+
+Therefore, by simple rearrangement of the conditional probability equation, we have:
+\begin{align}
+    P(A\cap{B}) = P(A|B)\cdot P(B) = P(B|A) \cdot P(A)
+\end{align}
+
+Dropping the leftmost term:
+\begin{align}
+    P(A|B) \cdot P(B) = P(B|A) \cdot P(A)
+\end{align}
+
+Divide through by $P(B)$:
+\begin{align}
+P(A|B) = \frac{P(B|A) \cdot P(A)}{P(B)}
+\end{align}
+Which is Bayes' Theorem.  For Bayesian inference, this is often written in the form:
+\begin{align}
+P(\theta|X) = \frac{P(X|\theta)P(\theta)}{P(X)} \hspace{1cm} (1)
+\end{align}
+Where $\theta$ Crefers to the parameters in our model (often just Creferred to as "the model") 
+and $X$ Crefers to our data.
+
+Each term of the equation has a name.  Therefore, in Bayesian lingo, we have:
+\begin{align}
+    \text{Posterior} = \frac{Likelihood \times Prior}{\text{Marginal Likelihood}}
+\end{align}
+
+Some people Crefer to the marginal likelihood as 'Evidence', giving:
+\begin{align}
+    \text{Posterior} = \frac{Likelihood \times Prior}{Evidence}
+\end{align}
+
+Or, in more verbose words: the probability of the model given the data, equals the 
+probability of the data given the model*, multiplied by the marginal probability of the 
+model, divided by the marginal probability of the data.
+
+*Technically this is, as the name suggests, a likelihood rather than a probability and so 
+it doesn't necessarily integrate to 1.
+
+Conceptually, we can think of Bayes' Theorem working as follows:
+\begin{enumerate}
+    \item We have a situation about which we are uncertain but about which we have some idea.  E.g., if we were trying to infer the average height in metres, $\bar{h}$, of all adult people on the planet, we know that it must physically be $3 \leq \bar{h} \leq 0$.
+    \item We specify this preheld \textit{belief} as the \textit{prior}, in the form of a probability distribution.  E.g. $h \sim U(0, 3)$ (a uniform distribution taking values between 0 and 3).
+    \item We then \textit{update} this belief by looking at some data.  In this example we'd take a random sample of people and measure their heights.
+    \item We use Bayes' Theorem to use the information from our sample to update our beliefs in order to give a new result, known as the posterior.  In our case, we'd find that on one in our sample had heights below 0.5cm or above 2.5m, less than the range of our uniform prior.  So we'd update our belief in the plausible range of heights and our posterior would have a reduced range compared to our prior belief.  We'd no longer believe it was possible to have people of 0m or 3m.
+\end{enumerate}
