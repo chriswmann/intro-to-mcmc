@@ -1,16 +1,14 @@
 \section{Bayes' Theorem} \label{sec:bayes_theorem}
 
-Bayes' Theorem, named after the Reverend Thomas Bayes, describes the conditional probability of an event incorporating prior knowledge of that event.  The theorem is defined in \cref{eq:bayes_theorem}, below:
+In this section we provide a brief recap of Bayes' Theorem, named after the Reverend Thomas Bayes.  The theorem describes the conditional probability of an event incorporating prior knowledge of that event.  
+
+In the Bayesian framework, the concept of probability itself is different to that in the frequentist framework.  For frequentists, a probability describes \textit{the frequency of an event that has occurred many times}.  For Bayesians, probabilities describe \textit{the strength of belief}.  This is typically how people tend to naturally think about probability and so has a more intuitive interpretation for most people.
+
+The theorem is defined in \cref{eq:bayes_theorem}, below:
 \begin{align} \label{eq:bayes_theorem}
     P(A|B) = \frac{P(A\cap{B})}{P(B)}, P(B)\neq 0
 \end{align}
 In plain English, \cref{eq:bayes_theorem} says: "the probability of A given that B has happened is equal to the probability of A and B happening, divided by the probability of B happening."
-
-\subsection{What is Probability?}
-Firstly, we note that in the frequentist framework, probabilities describe 
-\textit{the frequency of an event that has occurred many times}.  In the Bayesian framework, 
-probabilities describe \textit{the strength of belief}.  The latter is typically how people 
-actually think about probability and so has a more natural interpretation for most people.
 
 \subsection{Derivation of Bayes' Theorem}
 Bayes' Theorem follows from conditional probability:
