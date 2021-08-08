@@ -1,18 +1,15 @@
 \section{Introduction}
 
-The aim of this document is to provide a clear, simple and mathematically accurate introduction to Markov Chain Monte Carlo (MCMC).  The focus is on the use of MCMC for Bayesian inference.
+The aim of this document is to provide a clear, simple and mathematically accurate introduction to Markov Chain Monte Carlo (MCMC).  MCMC encompasses a range of techniques.  MCMC techniques are often to used solve integration and optimisation problems in high dimensional spaces (\cite{andrieu_c_et_all_2003}).  The focus in this document is on the use of MCMC for Bayesian inference.
 
-\textit{Markov Chains}
-Markov Chains are simply sequences of events where the next step depends only on the current position and some probability.  They are used to model dynamic processes.  The boardgame Monopoloy is an example of a a Markov Chain: where you land is a function only of your current square and the outcome of rolling a die.
+\textit{Markov Chains} are simply sequences of events where the next step depends only on the current position and some probability.  They are used to model dynamic processes.  The boardgame Monopoly is an example of a Markov Chain: where you land is a function only of your current square and the outcome of rolling a die.
 
-\textit{Monte Carlo} Refers to the use of random sampling in order to evaluate the outcome of a random event.  It is an old and very widely used technique that has applications far beyond Bayesian inference and probabilistic programming (which is another name for what we're going to be doing).
-
-
+\textit{Monte Carlo} refers to the use of random sampling in order to evaluate the outcome of a random event.  It is an old and very widely used technique that has applications far beyond Bayesian inference and probabilistic programming.
 
 The document assumes the reader has a basic understanding of probability and frequentist statistics, including concepts such as sampling, independence, correlation and various probability distributions.
 
 \subsection{Document Outline}
-The ultimate aim of this document is to provide a description of Hamiltonian Monte Carlo.  To get there, we will build up from the foundations of Bayesian inference, beginning with with a brief recap of Bayes' Theorem in \cref{sec:bayes_theorem}.
+The ultimate aim of this document is to provide a description of Hamiltonian Monte Carlo.  To get there, we will build up from the foundations of Bayesian inference, beginning with a brief recap of Bayes' Theorem in \cref{sec:bayes_theorem}.
 \cref{sec:simple_mc} then begins our journey in earnest by looking at so-called simple Monte Carlo.
 \cref{sec:rejection_sampling} covers rejection sampling, which forms the basis of more advanced MCMC methods.
 Then, in \cref{sec:markov_chains}, we provide a brief review of Markov Chains in the context of MCMC.  Markov chains are used to make sampling more efficient but come at the expense of autocorrelation between samples.
