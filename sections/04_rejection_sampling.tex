@@ -2,31 +2,31 @@
 
 \subsection{Introduction}
 
-We have seen that simple Monte Carlo sampling, is constrained to situations where the distribution we wish to sample from is numerically tractable.  Consequently, simple Monte Carlo is not suitable where the distribution of interest is intractable, as is the case for most Bayesian inference problems.  Rejection sampling (sometimes known as accept/reject sampling), offers a solution to this problem.
+We have seen that simple Monte Carlo sampling, is constrained to situations where the distribution we wish to sample from is numerically tractable. Consequently, simple Monte Carlo is not suitable where the distribution of interest is intractable, as is the case for most Bayesian inference problems. Rejection sampling (sometimes known as accept/reject sampling), offers a solution to this problem.
 
-Consider we wish to sample from a distribution given by a function of the form $f(x) = \frac{p(x)}{C_N}$, where $C_N$ is a normalising constant and is analytically and numerically intractable due to high dimensionality:
+Consider we wish to sample from a distribution given by a function of the form $f(\boldsymbol{x}) = \frac{p(\boldsymbol{x})}{C_N}$, where $\boldsymbol{x}$ is a high-dimensional vector and $C_N$ is a normalising constant and is analytically and numerically intractable due to high dimensionality:
 \begin{align}
-    C_N = \int_{-\inf}^{\inf}p(x)dx \label{eq:normalisation_const}
+    C_N = \int_{-\inf}^{\inf}p(\boldsymbol{x})d\boldsymbol{x} \label{eq:normalisation_const}
 \end{align}
 
-Rejection sampling allows us to sample from $f(x)$ by using a special process where we actually sample from another distribution of our choosing.  Although we are not drawing samples directly from $f(x)$, the setup and process we use means the samples we draw  actually come from $f(x)$.
+Rejection sampling allows us to sample from $f(\boldsymbol{x})$ by using a special process where we actually sample from another distribution of our choosing. Although we are not drawing samples directly from $f(\boldsymbol{x})$, the setup and process we use means the samples we draw actually come from $f(\boldsymbol{x})$.
 
-This is a very unintuitive idea but hopefully by the end of this section all will become 
+This is a very unintuitive idea but hopefully by the end of this section all will become
 clear.
 
 \subsection{Rejection Sampling Setup and Process}
-To start with, we will simply describe the setup and process used in rejection sampling.  
-Remember, our goal is to sample from $f(x)$, knowing only $p(x)$.  Here we will deal with the one dimensional case but the logic is generalisable to high dimensions where $C_N$ becomes intractable.  To do this we follow these steps:
+To start with, we will simply describe the setup and process used in rejection sampling.
+Remember, our goal is to sample from $f(\boldsymbol{x})$, knowing only $p(\boldsymbol{x})$. Here we will deal with the one dimensional case but the logic is generalisable to high dimensions where $C_N$ becomes intractable. To do this we follow these steps:
 
 \begin{enumerate}
-    \item Define a \textit{proposal distribution}, $g(x)$.  The more similar $g(x)$ is to $p(x)$, the better.  In particular, $g(x)$ should have high density in the same regions as $p(x)$.
-    \item Scale $g(x)$ by a factor, $c$, such that it is larger than $p(X)$ for all values of $x$.
-    \item Sample from $g(x)$.
-    \item Keep the sample with probability $\frac{p(x)}{c\cdot g(x)}$.
-    \item Repeat from 3 until sufficient samples have been accepted.  The accepted samples are from $f(x)$.
+    \item Define a \textit{proposal distribution}, $g(\boldsymbol{x})$. The more similar $g(\boldsymbol{x})$ is to $p(\boldsymbol{x})$, the better. In particular, $g(\boldsymbol{x})$ should have high density in the same regions as $p(\boldsymbol{x})$.
+    \item Scale $g(\boldsymbol{x})$ by a factor, $c$, such that it is larger than $p(\boldsymbol{x})$ for all values of $\boldsymbol{x}$.
+    \item Sample from $g(\boldsymbol{x})$.
+    \item Keep the sample with probability $\frac{p(\boldsymbol{x})}{c\cdot g(\boldsymbol{x})}$.
+    \item Repeat from 3 until sufficient samples have been accepted. The accepted samples are from $f(\boldsymbol{x})$.
 \end{enumerate}
 
-This seems like magic!  However, it has a mathematical basis.  Consider:
+This seems like magic!  However, it has a mathematical basis. Consider:
 \begin{align}
     P(s|A) = \frac{P(A|s)P(s)}{P(A)} \label{eq:prob_sample_given_accept}
 \end{align}
@@ -38,21 +38,21 @@ This seems like magic!  However, it has a mathematical basis.  Consider:
     &P(A) = \text{probability of acceptance}
 \end{align}
 
-We have set $P(A|s)$ to be $\frac{p(x)}{c\cdot g(x)}$ by design.  Similarly, $P(s) = g(x)$.  
+We have set $P(A|s)$ to be $\frac{p(\boldsymbol{x})}{c\cdot g(\boldsymbol{x})}$ by design. Similarly, $P(s) = g(\boldsymbol{x})$.
 The formula for $P(A)$ is:
 \begin{align}
-    P(A) = \int_{-\inf}^{\inf} g(x) \frac{p(x)}{c\cdot g(x)} dx
+    P(A) = \int_{-\inf}^{\inf} g(\boldsymbol{x}) \frac{p(\boldsymbol{x})}{c\cdot g(\boldsymbol{x})} d\boldsymbol{x}
 \end{align}
 
-Which is to say, the integral of the probability of drawing a given sample, multiplied by 
+Which is to say, the integral of the probability of drawing a given sample, multiplied by
 the probability of accepting that sample, given that we've drawn it.
 
-Also, note that the proposal distribution, $g(x)$, cancels out in the integral, giving
+Also, note that the proposal distribution, $g(\boldsymbol{x})$, cancels out in the integral, giving
 \begin{align}
-    P(A) = \frac{1}{c} \int_{-\inf}^{\inf} p(x)dx \label{eq:prob_acceptance}
+    P(A) = \frac{1}{c} \int_{-\inf}^{\inf} p(\boldsymbol{x})d\boldsymbol{x} \label{eq:prob_acceptance}
 \end{align}
 
-Note that we have seen this integral before in \cref{eq:normalisation_const}: it is the formula for our normalisation constant.  So, we can rewrite \cref{eq:prob_acceptance} as follows:
+Note that we have seen this integral before in \cref{eq:normalisation_const}: it is the formula for our normalisation constant. So, we can rewrite \cref{eq:prob_acceptance} as follows:
 
 \begin{align}
     P(A) = \frac{C_N}{c} \label{eq:marginal_prob_acceptance}
@@ -62,9 +62,17 @@ I.e., the probability of accepting a sample is equal to the normalisation consta
 
 Substituting \cref{eq:marginal_prob_acceptance} back into \cref{eq:prob_sample_given_accept}, we see that:
 \begin{align}
-    P(s|A) &= \frac{p(x)/c}{C_N/c} \\
-          &= \frac{p(x)}{C_N} \\
-          &= f(x)
+    P(s|A) &= \frac{p(\boldsymbol{x})/c}{C_N/c} \\
+          &= \frac{p(\boldsymbol{x})}{C_N} \\
+          &= f(\boldsymbol{x})
 \end{align}
 
-Thus, we are drawing samples from $f(x)$.
+Thus, we are drawing samples from $f(\boldsymbol{x})$.
+
+\subsection{Pros and Cons Of Rejection Sampling}
+
+The main advantage of rejection sampling is the ability to draw i.i.d. samples from otherwise intractable distributions by sampling from the proposal distribution.
+
+The main disadvantage is that it can be expensive if the rejection rate is too high. Defining a suitable proposal distribution, which has high density in the required regions and fully bounds the target distribution, can be challenging.
+
+In the next section, we'll look at importance sampling, which was originally developed for approximating integrals. Importance sampling, when done well, can be significantly more efficient than rejection sampling.

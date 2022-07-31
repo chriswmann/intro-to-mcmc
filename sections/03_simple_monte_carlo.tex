@@ -1,20 +1,20 @@
 \section{Simple Monte Carlo} \label{sec:simple_mc}
 
-Imagine we wish to find the expectation of some probability distribution, $P(x)$, given by the function $f(x)$.  To determine this for a continuous probability distribution, we would compute the integral $\int f(x) P(x) dx$.  Via the law of large numbers, we can approximate the expectation via a random sample of the form shown in \cref{eq:sample_expectation}.
+Imagine we wish to find the expectation of some probability distribution, $P(x)$, given by the function $f(x)$. To determine this for a continuous probability distribution, we would compute the integral $\int f(x) P(x) dx$. Via the law of large numbers, we can approximate the expectation with a random sample of the form shown in \cref{eq:sample_expectation}:
 \begin{align}
     \frac{1}{N} \sum_{n=1}^{N} f(x_{n}) \label{eq:sample_expectation}
     \underset{N \rightarrow \infty}{\overset{\text{a.s.}}{\longrightarrow}}
     E[P(x)] &= \int f(x) P(x) dx \\
 \end{align}
 
-The classic example for demonstrating simple Monte Carlo is computing $\pi$.  We can do this by sampling from a unit square and computing the proportion of samples that fall within a quadrant of a unit circle within that square.  Because the area of a circle is $A_{circle} = \pi r^2$ and $r=1$, for our quarter circle we have:
+The classic example for demonstrating simple Monte Carlo is computing $\pi$. We can do this by sampling from a unit square and computing the proportion of samples that fall within a quadrant of a unit circle within that square. Because the area of a circle, $A_{circle}$, is given by $A_{circle} = \pi r^2$ and $r=1$, for our quarter circle we have:
 \begin{align}
     A_{quadrant} &= \frac{\pi r^2}{4} \\
     \therefore A_{quadrant} &= \frac{\pi}{4} \\
     \therefore \pi &= 4 A_{quadrant}
 \end{align}
 
-Therefore, by estimating $A_{quadrant}$, we can estimate $\pi$.  More formerly, given the probability of being inside the quadrant, $P(x, y)$, we have:
+Therefore, by estimating $A_{quadrant}$, we can estimate $\pi$. More formally, given the probability of being inside the quadrant, $P(x, y)$, we have:
 \begin{align}
     P(x, y) &=
     \begin{cases}
@@ -23,6 +23,8 @@ Therefore, by estimating $A_{quadrant}$, we can estimate $\pi$.  More formerly, 
     \end{cases} \\
     \pi &= \iint \mathcal{I} \big( (x^2 + y^2) < 1 \big) P(x, y)\, dx\, dy
 \end{align}
+
+Where $\mathcal{I}$ is an indicator function for being within the unit circle.
 
 \cref{fig:sampling_pi} illustrates this process — points in blue are within the unit circle, points in orange are outside.
 
@@ -37,6 +39,6 @@ By taking the mean of the proportion of blue to orange points, we obtain an esti
 
 \subsection{Pros and Cons of Simple Monte Carlo Sampling}
 
-The main advantage of simple Monte Carlo is that it allows us to sample from any empirical distribution we are able to define.  It also provides us with i.i.d samples from the distribution.  Furthermore, expectations can always be refined by taking more samples.
+The main advantage of simple Monte Carlo is that it allows us to sample from any empirical distribution we are able to define. It also provides us with i.i.d. samples from the distribution. Furthermore, expectations can always be refined by taking more samples.
 
-The main disadvantage of simple Monte Carlo is that if a distribution is analytically or numerically intractable we cannot sample from it at all.  In \cref{sec:rejection_sampling} we will look at rejection sampling, which is a method designed to overcome this limitation. 
+The main disadvantage of simple Monte Carlo is that if a distribution is analytically or numerically intractable we cannot sample from it at all. This is often the case for high-dimensional integrals, where analytical solutions aren't available and numerical ones are too costly to compute. In \cref{sec:rejection_sampling} we will look at rejection sampling, which is a method designed to overcome this limitation.
