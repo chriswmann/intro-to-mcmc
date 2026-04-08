@@ -6,7 +6,7 @@ We have seen that simple Monte Carlo sampling, is constrained to situations wher
 
 Consider we wish to sample from a distribution given by a function of the form $f(\boldsymbol{x}) = \frac{p(\boldsymbol{x})}{C_N}$, where $\boldsymbol{x}$ is a high-dimensional vector and $C_N$ is a normalising constant and is analytically and numerically intractable due to high dimensionality:
 \begin{align}
-    C_N = \int_{-\infty}^{\infty}p(\boldsymbol{x})d\boldsymbol{x} \label{eq:normalisation_const}
+    C_N = \int p(\boldsymbol{x}) \, d\boldsymbol{x} \label{eq:normalisation_const}
 \end{align}
 
 Rejection sampling allows us to sample from $f(\boldsymbol{x})$ by using a special process where we actually sample from another distribution of our choosing. Although we are not drawing samples directly from $f(\boldsymbol{x})$, the setup and process we use means the samples we draw actually come from $f(\boldsymbol{x})$.
@@ -41,7 +41,7 @@ This seems like magic!  However, it has a mathematical basis. Consider:
 We have set $P(A|s)$ to be $\frac{p(\boldsymbol{x})}{c\cdot g(\boldsymbol{x})}$ by design. Similarly, $P(s) = g(\boldsymbol{x})$.
 The formula for $P(A)$ is:
 \begin{align}
-    P(A) = \int_{-\infty}^{\infty} g(\boldsymbol{x}) \frac{p(\boldsymbol{x})}{c\cdot g(\boldsymbol{x})} d\boldsymbol{x}
+    P(A) = \int g(\boldsymbol{x}) \frac{p(\boldsymbol{x})}{c\cdot g(\boldsymbol{x})} \, d\boldsymbol{x}
 \end{align}
 
 Which is to say, the integral of the probability of drawing a given sample, multiplied by
@@ -49,7 +49,7 @@ the probability of accepting that sample, given that we've drawn it.
 
 Also, note that the proposal distribution, $g(\boldsymbol{x})$, cancels out in the integral, giving
 \begin{align}
-    P(A) = \frac{1}{c} \int_{-\infty}^{\infty} p(\boldsymbol{x})d\boldsymbol{x} \label{eq:prob_acceptance}
+    P(A) = \frac{1}{c} \int p(\boldsymbol{x}) \, d\boldsymbol{x} \label{eq:prob_acceptance}
 \end{align}
 
 Note that we have seen this integral before in \cref{eq:normalisation_const}: it is the formula for our normalisation constant. So, we can rewrite \cref{eq:prob_acceptance} as follows:
