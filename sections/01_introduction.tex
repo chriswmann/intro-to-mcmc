@@ -1,6 +1,6 @@
 \section{Introduction}
 
-The aim of this document is to provide a clear, simple and mathematically accurate introduction to Markov Chain Monte Carlo (MCMC). MCMC encompasses a range of techniques. MCMC techniques are often to used solve integration and optimisation problems in high dimensional spaces (\cite{andrieu_c_et_all_2003}). The focus in this document is on the use of MCMC for Bayesian inference.
+The aim of this document is to provide a clear, simple and mathematically accurate introduction to Markov Chain Monte Carlo (MCMC). MCMC encompasses a range of techniques. MCMC techniques are often used to solve integration and optimisation problems in high dimensional spaces (\cite{andrieu_c_et_all_2003}). The focus in this document is on the use of MCMC for Bayesian inference.
 
 \textit{Markov Chains} are sequences of events where the next step depends only on the current position and a probability distribution. They are used to model dynamic processes. The boardgame Monopoly is an example of a Markov Chain: where you land is a function only of your current square and the outcome of rolling a die.
 
@@ -13,5 +13,5 @@ The ultimate aim of this document is to provide a description of Hamiltonian Mon
 \cref{sec:simple_mc} then begins our journey in earnest by looking at so-called simple Monte Carlo.
 \cref{sec:rejection_sampling} covers rejection sampling, variations of which are a component of several more advanced MCMC methods.
 Then, in \cref{sec:markov_chains}, we provide a brief review of Markov Chains in the context of MCMC. Markov chains are used to make sampling more efficient but come at the expense of autocorrelation between samples.
-\cref{sec:metropolis_hastings} extends the rejection sampling method with Markov chains to describe the famous Metrolopis-Hastings algorithm.
+\cref{sec:metropolis_hastings} extends the rejection sampling method with Markov chains to describe the famous Metropolis-Hastings algorithm.
 In \cref{sec:hamiltonian_monte_carlo} we reach our primary objective of a description of Hamiltonian Monte Carlo (HMC).

@@ -1,10 +1,10 @@
 \section{Simple Monte Carlo} \label{sec:simple_mc}
 
-Imagine we wish to find the expectation of some probability distribution, $P(x)$, given by the function $f(x)$. To determine this for a continuous probability distribution, we would compute the integral $\int f(x) P(x) dx$. Via the law of large numbers, we can approximate the expectation with a random sample of the form shown in \cref{eq:sample_expectation}:
+Imagine we wish to find the expectation of some probability distribution, $P(x)$, given by the function $f(x)$. To determine this for a continuous probability distribution, we would compute the integral $\int f(x) P(x) \, dx$. Via the law of large numbers, we can approximate the expectation with a random sample of the form shown in \cref{eq:sample_expectation}:
 \begin{align}
     \frac{1}{N} \sum_{n=1}^{N} f(x_{n}) \label{eq:sample_expectation}
     \underset{N \rightarrow \infty}{\overset{\text{a.s.}}{\longrightarrow}}
-    E[P(x)] &= \int f(x) P(x) dx \\
+    E[f(x)] &= \int f(x) P(x) \, dx
 \end{align}
 
 The classic example for demonstrating simple Monte Carlo is computing $\pi$. We can do this by sampling from a unit square and computing the proportion of samples that fall within a quadrant of a unit circle within that square. Because the area of a circle, $A_{circle}$, is given by $A_{circle} = \pi r^2$ and $r=1$, for our quarter circle we have:
@@ -14,14 +14,9 @@ The classic example for demonstrating simple Monte Carlo is computing $\pi$. We 
     \therefore \pi &= 4 A_{quadrant}
 \end{align}
 
-Therefore, by estimating $A_{quadrant}$, we can estimate $\pi$. More formally, given the probability of being inside the quadrant, $P(x, y)$, we have:
+Therefore, by estimating $A_{quadrant}$, we can estimate $\pi$. More formally, letting $P(x, y) = 1$ be the uniform density on $[0, 1]^2$, we have:
 \begin{align}
-    P(x, y) &=
-    \begin{cases}
-        1, \, \text{if}\ x^2 + y^2 \le 1 \\
-        0, \, \text{otherwise}
-    \end{cases} \\
-    \pi &= \iint \mathcal{I} \big( (x^2 + y^2) < 1 \big) P(x, y)\, dx\, dy
+    \pi &= 4 \iint_{[0,1]^2} \mathcal{I} \big( x^2 + y^2 < 1 \big) P(x, y)\, dx\, dy
 \end{align}
 
 Where $\mathcal{I}$ is an indicator function for being within the unit circle.
