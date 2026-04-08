@@ -6,9 +6,9 @@ In the Bayesian framework, the concept of probability itself is different to tha
 
 The theorem is defined in \cref{eq:bayes_theorem}, below:
 \begin{align} \label{eq:bayes_theorem}
-    P(A|B) = \frac{P(A\cap{B})}{P(B)}, P(B)\neq 0
+    P(A|B) = \frac{P(B|A) \cdot P(A)}{P(B)}, P(B)\neq 0
 \end{align}
-In plain English, \cref{eq:bayes_theorem} says: "the probability of A given that B has happened is equal to the probability of A and B happening, divided by the probability of B happening."
+In plain English, \cref{eq:bayes_theorem} says: "the probability of A given that B has happened is equal to the probability of B given A, multiplied by the probability of A, divided by the probability of B."
 
 \subsection{Derivation of Bayes' Theorem}
 Bayes' Theorem follows from conditional probability:
@@ -18,7 +18,7 @@ Bayes' Theorem follows from conditional probability:
 \end{align}
 Which, in plain English, says: "the probability of A given that B has happened is equal to the probability of A and B happening, divided by the probability of B happening."
 
-Clearly, the reverse is Therefore also true:
+Clearly, the reverse is therefore also true:
 \begin{align}
     P(B|A) = \frac{P(B\cap{A})}{P(A)}, P(A)\neq 0
 \end{align}
@@ -51,7 +51,7 @@ and $X$ refers to our data.
 
 Each term of the equation has a name. Therefore, in Bayesian lingo, we have:
 \begin{align}
-    \text{Posterior} = \frac{Likelihood \times Prior}{\text{Marginal Likelihood}}
+    \text{Posterior} = \frac{\text{Likelihood} \times \text{Prior}}{\text{Marginal Likelihood}}
 \end{align}
 
 Some people refer to the marginal likelihood as 'Evidence', giving:
@@ -68,8 +68,8 @@ it doesn't necessarily integrate to 1.
 
 Conceptually, we can think of Bayes' Theorem working as follows:
 \begin{enumerate}
-    \item We have a situation about which we are uncertain but about which we have some idea. E.g., if we were trying to infer the average height in metres, $\bar{h}$, of all adult people on the planet, we know that it must physically be $3 \leq \bar{h} \leq 0$.
+    \item We have a situation about which we are uncertain but about which we have some idea. E.g., if we were trying to infer the average height in metres, $\bar{h}$, of all adult people on the planet, we know that it must physically be $0 \leq \bar{h} \leq 3$.
     \item We specify this pre-held \textit{belief} as the \textit{prior}, in the form of a probability distribution. E.g. $h \sim U(0, 3)$ (a uniform distribution taking values between 0 and 3).
     \item We then \textit{update} this belief by looking at some data. In this example we'd take a random sample of people and measure their heights.
-    \item We use Bayes' Theorem to use the information from our sample to update our beliefs in order to give a new result, known as the posterior. In our case, we'd find that on one in our sample had heights below 0.5cm or above 2.5m, less than the range of our uniform prior. So we'd update our belief in the plausible range of heights and our posterior would have a reduced range compared to our prior belief. We'd no longer believe it was possible to have people of 0m or 3m.
+    \item We use Bayes' Theorem to use the information from our sample to update our beliefs in order to give a new result, known as the posterior. In our case, we'd find that no one in our sample had heights below 0.5m or above 2.5m, less than the range of our uniform prior. So we'd update our belief in the plausible range of heights and our posterior would have a reduced range compared to our prior belief. We'd no longer believe it was possible to have people of 0m or 3m.
 \end{enumerate}
